@@ -92,7 +92,7 @@ export default function MyLearningPage() {
 
                     {/* Action Button */}
                     <Button
-                      onClick={() => router.push(`/learner/courses/${enrollment.course_id}/learn`)}
+                      onClick={() => router.push(`/learner/courses/${enrollment.course_id}/`)}
                       className="w-full bg-gray-900 hover:bg-gray-800 text-white"
                     >
                       {enrollment.progress > 0 ? 'Continue Learning' : 'Start Learning'}

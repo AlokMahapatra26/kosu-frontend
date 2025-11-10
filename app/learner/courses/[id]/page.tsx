@@ -7,6 +7,8 @@ import { Elements } from '@stripe/react-stripe-js';
 import ProtectedRoute from '@/components/auth/ProtectedRoute';
 import DashboardLayout from '@/components/auth/layout/DashboardLayout';
 import CheckoutForm from '@/components/payment/CheckoutForm';
+import Reviews from '@/components/courses/Reviews';
+import DiscussionForum from '@/components/courses/DiscussionForum';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { courseService } from '@/services/courseService';
@@ -24,6 +26,7 @@ export default function CourseDetailPage() {
   const [clientSecret, setClientSecret] = useState('');
   const [showCheckout, setShowCheckout] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState<'overview' | 'reviews' | 'discussion'>('overview');
 
   useEffect(() => {
     loadCourse();
@@ -92,10 +95,9 @@ export default function CourseDetailPage() {
                 )}
               </div>
               <div className="text-right">
-  <p className="text-3xl font-bold text-green-600">₹{course.price.toFixed(2)}</p>
-  <p className="text-sm text-gray-600 mt-1">{course.lessons?.length || 0} lessons</p>
-</div>
-
+                <p className="text-3xl font-bold text-green-600">₹{course.price.toFixed(2)}</p>
+                <p className="text-sm text-gray-600 mt-1">{course.lessons?.length || 0} lessons</p>
+              </div>
             </div>
 
             <p className="text-gray-700 mt-6">{course.description}</p>
@@ -135,37 +137,85 @@ export default function CourseDetailPage() {
             </div>
           )}
 
-          {/* Course Content Preview */}
-          <div className="bg-white p-8 rounded-lg border border-green-200">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Course Content</h2>
-            <div className="space-y-3">
-              {course.lessons?.map((lesson: any, index: number) => (
-                <div
-                  key={lesson.id}
-                  className="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
+          {/* Tabs Navigation */}
+          <div className="bg-white rounded-lg border border-green-200 overflow-hidden">
+            <div className="flex border-b border-gray-200">
+              {[
+                { key: 'overview', label: 'Overview' },
+                { key: 'reviews', label: 'Reviews' },
+                { key: 'discussion', label: 'Discussion' },
+              ].map((tab) => (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key as any)}
+                  className={`flex-1 px-6 py-4 font-medium transition-all ${
+                    activeTab === tab.key
+                      ? 'text-green-600 border-b-2 border-green-600 bg-green-50'
+                      : 'text-gray-600 hover:text-green-600 hover:bg-gray-50'
+                  }`}
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="text-gray-500 font-medium">#{index + 1}</span>
-                    <div>
-                      <p className="font-medium">{lesson.title}</p>
-                      {lesson.description && (
-                        <p className="text-sm text-gray-600">{lesson.description}</p>
-                      )}
-                    </div>
-                  </div>
-                  {lesson.is_preview ? (
-                    <Badge variant="secondary">Free Preview</Badge>
-                  ) : enrollment ? (
-                    enrollment.completed_lessons?.includes(lesson.id) ? (
-                      <Badge>Completed</Badge>
-                    ) : (
-                      <Badge variant="secondary">Not Started</Badge>
-                    )
-                  ) : (
-                    <span className="text-gray-400">🔒 Locked</span>
-                  )}
-                </div>
+                  {tab.label}
+                </button>
               ))}
+            </div>
+
+            {/* Tab Content */}
+            <div className="p-8">
+              {/* Overview Tab */}
+              {activeTab === 'overview' && (
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Course Content</h2>
+                    <p className="text-gray-600 mb-6">
+                      {course.lessons?.length || 0} lessons • {enrollment ? 'Enrolled' : 'Not enrolled'}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3">
+                    {course.lessons?.map((lesson: any, index: number) => (
+                      <div
+                        key={lesson.id}
+                        className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-green-300 transition-all"
+                      >
+                        <div className="flex items-center gap-4 flex-1">
+                          <span className="text-gray-500 font-medium">#{index + 1}</span>
+                          <div className="flex-1">
+                            <p className="font-medium text-gray-900">{lesson.title}</p>
+                            {lesson.description && (
+                              <p className="text-sm text-gray-600 mt-1">{lesson.description}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="ml-4">
+                          {lesson.is_preview ? (
+                            <Badge variant="secondary" className="bg-blue-100 text-blue-700">
+                              Free Preview
+                            </Badge>
+                          ) : enrollment ? (
+                            enrollment.completed_lessons?.includes(lesson.id) ? (
+                              <Badge className="bg-green-600">✓ Completed</Badge>
+                            ) : (
+                              <Badge variant="secondary">Not Started</Badge>
+                            )
+                          ) : (
+                            <span className="text-gray-400">🔒 Locked</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Reviews Tab */}
+              {activeTab === 'reviews' && (
+                <Reviews courseId={courseId} isEnrolled={!!enrollment} />
+              )}
+
+              {/* Discussion Tab */}
+              {activeTab === 'discussion' && (
+                <DiscussionForum courseId={courseId} isEnrolled={!!enrollment}/>
+              )}
             </div>
           </div>
         </div>
