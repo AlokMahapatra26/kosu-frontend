@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { courseService } from '@/services/courseService';
-import Image from 'next/image';
+import { Upload, X } from 'lucide-react';
 
 interface ThumbnailUploadProps {
   currentThumbnail?: string;
@@ -55,7 +55,7 @@ export default function ThumbnailUpload({ currentThumbnail, onUploadComplete }: 
 
   return (
     <div className="space-y-4">
-      <div className="relative w-full aspect-video bg-gray-100 rounded-lg overflow-hidden border-2 border-dashed border-gray-300">
+      <div className="relative w-full aspect-video bg-gray-50 rounded-xl overflow-hidden border border-gray-200">
         {preview ? (
           <img
             src={preview}
@@ -64,15 +64,16 @@ export default function ThumbnailUpload({ currentThumbnail, onUploadComplete }: 
           />
         ) : (
           <div className="flex items-center justify-center h-full text-gray-400">
-            <div className="text-center">
-              <p className="text-sm">No thumbnail</p>
-              <p className="text-xs mt-1">16:9 aspect ratio recommended</p>
+            <div className="text-center space-y-2">
+              <Upload className="w-8 h-8 mx-auto text-gray-300" />
+              <p className="text-sm text-gray-500">No thumbnail</p>
+              <p className="text-xs text-gray-400">16:9 aspect ratio recommended</p>
             </div>
           </div>
         )}
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-3">
         <input
           ref={fileInputRef}
           type="file"
@@ -87,8 +88,9 @@ export default function ThumbnailUpload({ currentThumbnail, onUploadComplete }: 
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
           variant="outline"
-          className="border-green-600 text-green-600"
+          className="border-gray-200 hover:border-gray-300 text-gray-900"
         >
+          <Upload className="w-4 h-4 mr-2" />
           {uploading ? 'Uploading...' : preview ? 'Change Thumbnail' : 'Upload Thumbnail'}
         </Button>
 
@@ -101,8 +103,9 @@ export default function ThumbnailUpload({ currentThumbnail, onUploadComplete }: 
               if (fileInputRef.current) fileInputRef.current.value = '';
             }}
             variant="outline"
-            className="border-red-600 text-red-600"
+            className="border-gray-200 hover:border-gray-300 text-gray-900"
           >
+            <X className="w-4 h-4 mr-2" />
             Remove
           </Button>
         )}
@@ -111,6 +114,10 @@ export default function ThumbnailUpload({ currentThumbnail, onUploadComplete }: 
       {error && (
         <p className="text-sm text-red-600">{error}</p>
       )}
+
+      <p className="text-xs text-gray-500">
+        Supported formats: JPG, PNG, WebP. Max size: 5MB
+      </p>
     </div>
   );
 }

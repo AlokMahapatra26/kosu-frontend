@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { profileService } from '@/services/profileServices';
 import { useAuthStore } from '@/store/authStore';
 
@@ -33,7 +32,6 @@ export default function ProfileEditForm({ profile, onUpdate }: ProfileEditFormPr
       const data = await profileService.updateProfile(formData);
       setSuccess('Profile updated successfully!');
       
-      // Update user in store
       if (user) {
         setUser({ ...user, full_name: formData.full_name });
       }
@@ -47,56 +45,57 @@ export default function ProfileEditForm({ profile, onUpdate }: ProfileEditFormPr
   };
 
   return (
-    <Card className="border-green-200">
-      <CardHeader>
-        <CardTitle className="text-2xl text-green-600">Edit Profile</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="full_name">Full Name</Label>
-            <Input
-              id="full_name"
-              type="text"
-              value={formData.full_name}
-              onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-              className="border-green-200 focus:border-green-500 transition-colors"
-            />
+    <div className="bg-white border border-gray-200 rounded-xl p-6">
+      <h2 className="text-sm font-medium text-gray-900 mb-6">Edit Profile</h2>
+      
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="space-y-2">
+          <Label htmlFor="full_name" className="text-sm font-medium text-gray-900">
+            Full Name
+          </Label>
+          <Input
+            id="full_name"
+            type="text"
+            value={formData.full_name}
+            onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+            className="h-10 border-gray-200 focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="bio" className="text-sm font-medium text-gray-900">
+            Bio
+          </Label>
+          <textarea
+            id="bio"
+            value={formData.bio}
+            onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+            rows={4}
+            className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-colors resize-none"
+            placeholder="Tell us about yourself..."
+          />
+        </div>
+
+        {success && (
+          <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
+            {success}
           </div>
+        )}
 
-          <div className="space-y-2">
-            <Label htmlFor="bio">Bio</Label>
-            <textarea
-              id="bio"
-              value={formData.bio}
-              onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-              rows={4}
-              className="w-full px-3 py-2 border border-green-200 rounded-md focus:outline-none focus:border-green-500 transition-colors"
-              placeholder="Tell us about yourself..."
-            />
+        {error && (
+          <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+            {error}
           </div>
+        )}
 
-          {success && (
-            <div className="p-3 bg-green-50 border border-green-200 rounded text-green-600 text-sm">
-              {success}
-            </div>
-          )}
-
-          {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">
-              {error}
-            </div>
-          )}
-
-          <Button
-            type="submit"
-            className="w-full bg-green-600 hover:bg-green-700 transition-all"
-            disabled={loading}
-          >
-            {loading ? 'Saving...' : 'Save Changes'}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+        <Button
+          type="submit"
+          className="w-full h-10 bg-gray-900 hover:bg-gray-800 text-white"
+          disabled={loading}
+        >
+          {loading ? 'Saving...' : 'Save Changes'}
+        </Button>
+      </form>
+    </div>
   );
 }

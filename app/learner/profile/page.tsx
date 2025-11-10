@@ -30,37 +30,44 @@ export default function LearnerProfile() {
   return (
     <ProtectedRoute allowedRoles={['learner']}>
       <DashboardLayout>
-        <div className="max-w-2xl mx-auto space-y-6">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Profile Settings</h1>
-            <p className="text-gray-600 mt-2">Manage your account information</p>
+        <div className="max-w-2xl mx-auto space-y-8 pb-8">
+          <div className="space-y-2">
+            <h1 className="text-3xl font-semibold text-gray-900">Profile Settings</h1>
+            <p className="text-gray-500">Manage your account information</p>
           </div>
 
           {loading ? (
-            <div className="text-center py-12">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+            <div className="flex items-center justify-center py-32">
+              <div className="w-8 h-8 border-2 border-gray-200 border-t-gray-900 rounded-full animate-spin"></div>
             </div>
           ) : (
             <>
-              <div className="bg-white p-6 rounded-lg border border-green-200">
-                <div className="space-y-3">
+              {/* Account Overview */}
+              <div className="bg-white border border-gray-200 rounded-xl p-6">
+                <h2 className="text-sm font-medium text-gray-900 mb-4">Account Overview</h2>
+                <div className="space-y-4">
                   <div>
-                    <p className="text-sm text-gray-600">Email</p>
-                    <p className="text-lg font-medium text-gray-900">{user?.email}</p>
+                    <p className="text-xs text-gray-500 mb-1">Email</p>
+                    <p className="text-base text-gray-900">{user?.email}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Account Type</p>
-                    <p className="text-lg font-medium text-green-600 capitalize">{user?.role}</p>
+                    <p className="text-xs text-gray-500 mb-1">Account Type</p>
+                    <p className="text-base text-gray-900 capitalize">{user?.role}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Member Since</p>
-                    <p className="text-lg font-medium text-gray-900">
-                      {new Date(profile?.created_at).toLocaleDateString()}
+                    <p className="text-xs text-gray-500 mb-1">Member Since</p>
+                    <p className="text-base text-gray-900">
+                      {new Date(profile?.created_at).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
                     </p>
                   </div>
                 </div>
               </div>
 
+              {/* Edit Form */}
               <ProfileEditForm profile={profile} onUpdate={loadProfile} />
             </>
           )}

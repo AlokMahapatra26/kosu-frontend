@@ -195,16 +195,20 @@ export default function CourseDetailPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="price">Price (USD)</Label>
-                <Input
-                  id="price"
-                  type="number"
-                  step="0.01"
-                  value={courseData.price}
-                  onChange={(e) => setCourseData({ ...courseData, price: e.target.value })}
-                  className="border-green-200"
-                />
-              </div>
+  <Label htmlFor="price">Price (INR)</Label>
+  <div className="relative">
+    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+    <Input
+      id="price"
+      type="number"
+      step="0.01"
+      value={courseData.price}
+      onChange={(e) => setCourseData({ ...courseData, price: e.target.value })}
+      className="border-green-200 pl-8"
+    />
+  </div>
+</div>
+
 
               <div className="space-y-2">
                 <Label>Course Thumbnail</Label>

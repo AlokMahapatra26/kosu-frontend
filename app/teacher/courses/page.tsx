@@ -44,29 +44,34 @@ export default function TeacherCourses() {
   return (
     <ProtectedRoute allowedRoles={['teacher']}>
       <DashboardLayout>
-        <div className="space-y-6">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">My Courses</h1>
-              <p className="text-gray-600 mt-2">Manage your courses and content</p>
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div className="flex justify-between items-start">
+            <div className="space-y-2">
+              <h1 className="text-3xl md:text-4xl font-semibold text-gray-900">My Courses</h1>
+              <p className="text-gray-500">Manage your courses and content</p>
             </div>
             <CreateCourseDialog onSuccess={loadCourses} />
           </div>
 
           {error && (
-            <div className="p-4 bg-red-50 border border-red-200 rounded text-red-600">
+            <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
               {error}
             </div>
           )}
 
           {loading ? (
-            <div className="text-center py-12">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+            <div className="flex items-center justify-center py-32">
+              <div className="w-8 h-8 border-2 border-gray-200 border-t-gray-900 rounded-full animate-spin"></div>
             </div>
           ) : courses.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-lg border border-green-200">
-              <p className="text-gray-600 mb-4">You haven't created any courses yet</p>
-              <CreateCourseDialog onSuccess={loadCourses} />
+            <div className="bg-white border border-gray-200 rounded-xl p-12 text-center">
+              <div className="max-w-md mx-auto space-y-4">
+                <h2 className="text-xl font-semibold text-gray-900">No courses yet</h2>
+                <p className="text-gray-600">Create your first course to get started</p>
+                <div className="pt-2">
+                  <CreateCourseDialog onSuccess={loadCourses} />
+                </div>
+              </div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

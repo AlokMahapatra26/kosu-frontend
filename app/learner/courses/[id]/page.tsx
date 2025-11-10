@@ -92,9 +92,10 @@ export default function CourseDetailPage() {
                 )}
               </div>
               <div className="text-right">
-                <p className="text-3xl font-bold text-green-600">${course.price.toFixed(2)}</p>
-                <p className="text-sm text-gray-600 mt-1">{course.lessons?.length || 0} lessons</p>
-              </div>
+  <p className="text-3xl font-bold text-green-600">₹{course.price.toFixed(2)}</p>
+  <p className="text-sm text-gray-600 mt-1">{course.lessons?.length || 0} lessons</p>
+</div>
+
             </div>
 
             <p className="text-gray-700 mt-6">{course.description}</p>

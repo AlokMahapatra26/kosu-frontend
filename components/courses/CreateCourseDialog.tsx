@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { courseService } from '@/services/courseService';
+import { Plus } from 'lucide-react';
 
 interface CreateCourseDialogProps {
   onSuccess: () => void;
@@ -75,34 +76,39 @@ export default function CreateCourseDialog({ onSuccess }: CreateCourseDialogProp
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-green-600 hover:bg-green-700">
-          Create New Course
+        <Button className="bg-gray-900 hover:bg-gray-800 text-white">
+          <Plus className="w-4 h-4 mr-2" />
+          Create Course
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-green-600">Create New Course</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-gray-900">Create New Course</DialogTitle>
+            <DialogDescription className="text-gray-600">
               Fill in the details to create a new course. You can add lessons later.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
+          <div className="space-y-5 py-6">
             <div className="space-y-2">
-              <Label htmlFor="title">Course Title *</Label>
+              <Label htmlFor="title" className="text-sm font-medium text-gray-900">
+                Course Title *
+              </Label>
               <Input
                 id="title"
                 placeholder="e.g., Complete Web Development Bootcamp"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 required
-                className="border-green-200 focus:border-green-500"
+                className="h-10 border-gray-200 focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="description">Description *</Label>
+              <Label htmlFor="description" className="text-sm font-medium text-gray-900">
+                Description *
+              </Label>
               <Textarea
                 id="description"
                 placeholder="Describe what students will learn..."
@@ -110,33 +116,40 @@ export default function CreateCourseDialog({ onSuccess }: CreateCourseDialogProp
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 required
                 rows={4}
-                className="border-green-200 focus:border-green-500"
+                className="border-gray-200 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 resize-none text-sm"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="price">Price (USD) *</Label>
-                <Input
-                  id="price"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  placeholder="29.99"
-                  value={formData.price}
-                  onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                  required
-                  className="border-green-200 focus:border-green-500"
-                />
+                <Label htmlFor="price" className="text-sm font-medium text-gray-900">
+                  Price (INR) *
+                </Label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+                  <Input
+                    id="price"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    placeholder="999.00"
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    required
+                    className="h-10 border-gray-200 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 pl-8"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="category">Category</Label>
+                <Label htmlFor="category" className="text-sm font-medium text-gray-900">
+                  Category
+                </Label>
                 <Select
                   value={formData.category}
                   onValueChange={(value) => setFormData({ ...formData, category: value })}
                 >
-                  <SelectTrigger className="border-green-200 focus:border-green-500">
+                  <SelectTrigger className="h-10 border-gray-200 focus:border-gray-900 focus:ring-1 focus:ring-gray-900">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
@@ -151,7 +164,7 @@ export default function CreateCourseDialog({ onSuccess }: CreateCourseDialogProp
             </div>
 
             {error && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">
+              <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
                 {error}
               </div>
             )}
@@ -163,12 +176,13 @@ export default function CreateCourseDialog({ onSuccess }: CreateCourseDialogProp
               variant="outline"
               onClick={() => setOpen(false)}
               disabled={loading}
+              className="border-gray-200 hover:border-gray-300 text-gray-900"
             >
               Cancel
             </Button>
             <Button
               type="submit"
-              className="bg-green-600 hover:bg-green-700"
+              className="bg-gray-900 hover:bg-gray-800 text-white"
               disabled={loading}
             >
               {loading ? 'Creating...' : 'Create Course'}
