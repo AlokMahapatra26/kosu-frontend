@@ -16,6 +16,7 @@ interface CourseCardProps {
     student_count?: number;
     is_published?: boolean;
     category?: string;
+    thumbnail_url?: string;
   };
   isTeacher?: boolean;
   onEdit?: () => void;
@@ -34,8 +35,23 @@ export default function CourseCard({ course, isTeacher, onEdit, onDelete }: Cour
   };
 
   return (
-    <Card className="border-green-200 hover:border-green-400 transition-all cursor-pointer group">
+    <Card className="border-green-200 hover:border-green-400 transition-all cursor-pointer group overflow-hidden">
       <div onClick={handleClick}>
+        {/* Thumbnail */}
+        {course.thumbnail_url ? (
+          <div className="relative w-full aspect-video overflow-hidden bg-gray-100">
+            <img
+              src={course.thumbnail_url}
+              alt={course.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+        ) : (
+          <div className="relative w-full aspect-video bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center">
+            <p className="text-green-600 text-sm">No thumbnail</p>
+          </div>
+        )}
+
         <CardHeader className="pb-3">
           <div className="flex items-start justify-between">
             <div className="flex-1">

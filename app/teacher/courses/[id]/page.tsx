@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import VideoUpload from '@/components/courses/VideoUpload';
+import ThumbnailUpload from '@/components/courses/ThumbnailUpload';
 import { courseService } from '@/services/courseService';
 
 export default function CourseDetailPage() {
@@ -22,6 +23,7 @@ export default function CourseDetailPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [addingLesson, setAddingLesson] = useState(false);
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
 
   const [courseData, setCourseData] = useState({
     title: '',
@@ -50,6 +52,7 @@ export default function CourseDetailPage() {
         description: data.course.description,
         price: data.course.price.toString(),
       });
+      setThumbnailUrl(data.course.thumbnail_url || '');
     } catch (err) {
       console.error(err);
       alert('Failed to load course');
@@ -200,6 +203,21 @@ export default function CourseDetailPage() {
                   value={courseData.price}
                   onChange={(e) => setCourseData({ ...courseData, price: e.target.value })}
                   className="border-green-200"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label>Course Thumbnail</Label>
+                <ThumbnailUpload
+                  currentThumbnail={thumbnailUrl}
+                  onUploadComplete={async (url) => {
+                    setThumbnailUrl(url);
+                    try {
+                      await courseService.updateCourse(courseId, { thumbnail_url: url });
+                    } catch (err) {
+                      console.error('Failed to update thumbnail');
+                    }
+                  }}
                 />
               </div>
 

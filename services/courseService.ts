@@ -119,4 +119,26 @@ export const courseService = {
 
     return response.data;
   },
+
+uploadThumbnail: async (file: File, onProgress?: (progress: number) => void) => {
+  const formData = new FormData();
+  formData.append('thumbnail', file);
+
+  const response = await api.post('/courses/upload-thumbnail', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    onUploadProgress: (progressEvent) => {
+      if (progressEvent.total && onProgress) {
+        const progress = Math.round(
+          (progressEvent.loaded * 100) / progressEvent.total
+        );
+        onProgress(progress);
+      }
+    },
+  });
+
+  return response.data;
+},
+
 };

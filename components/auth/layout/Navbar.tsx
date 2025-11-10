@@ -32,7 +32,7 @@ export default function Navbar() {
               onClick={() => handleNavigation('/')}
               className="text-xl font-bold text-green-600 hover:text-green-700 transition-colors"
             >
-              LearnHub
+              Kosu
             </button>
             
             {isAuthenticated && user && (
