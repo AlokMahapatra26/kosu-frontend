@@ -46,13 +46,29 @@ export default function Navbar() {
                 </Button>
                 
                 {user.role === 'learner' && (
-                  <Button
-                    variant="ghost"
-                    onClick={() => handleNavigation('/learner/courses')}
-                    className="text-gray-700 hover:text-green-600 hover:bg-green-50 transition-all"
-                  >
-                    Browse Courses
-                  </Button>
+                  <>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleNavigation('/learner/courses')}
+                      className="text-gray-700 hover:text-green-600 hover:bg-green-50 transition-all"
+                    >
+                      Browse Courses
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleNavigation('/learner/my-learning')}
+                      className="text-gray-700 hover:text-green-600 hover:bg-green-50 transition-all"
+                    >
+                      My Learning
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => handleNavigation('/learner/certificates')}
+                      className="text-gray-700 hover:text-green-600 hover:bg-green-50 transition-all"
+                    >
+                      Certificates
+                    </Button>
+                  </>
                 )}
                 
                 {user.role === 'teacher' && (
