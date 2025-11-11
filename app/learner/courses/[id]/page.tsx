@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements } from '@stripe/react-stripe-js';
@@ -11,7 +11,8 @@ import Reviews from '@/components/courses/Reviews';
 import DiscussionForum from '@/components/courses/DiscussionForum';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { courseService } from '@/services/courseService';
+import { useCourse } from '@/hooks/useCourses';
+import { useEnrollment } from '@/hooks/useEnrollment';
 import { paymentService } from '@/services/paymentService';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
@@ -21,37 +22,17 @@ export default function CourseDetailPage() {
   const router = useRouter();
   const courseId = params.id as string;
 
-  const [course, setCourse] = useState<any>(null);
-  const [enrollment, setEnrollment] = useState<any>(null);
   const [clientSecret, setClientSecret] = useState('');
   const [showCheckout, setShowCheckout] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'overview' | 'reviews' | 'discussion'>('overview');
 
-  useEffect(() => {
-    loadCourse();
-    checkEnrollment();
-  }, [courseId]);
+  // Use React Query hooks
+  const { data: courseData, isLoading: courseLoading } = useCourse(courseId);
+  const { data: enrollmentData, isLoading: enrollmentLoading } = useEnrollment(courseId);
 
-  const loadCourse = async () => {
-    try {
-      const data = await courseService.getCourse(courseId);
-      setCourse(data.course);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const checkEnrollment = async () => {
-    try {
-      const data = await paymentService.getEnrollment(courseId);
-      setEnrollment(data.enrollment);
-    } catch (err) {
-      // Not enrolled
-    }
-  };
+  const course = courseData?.course;
+  const enrollment = enrollmentData?.enrollment;
+  const loading = courseLoading || enrollmentLoading;
 
   const handleEnroll = async () => {
     try {
@@ -80,6 +61,18 @@ export default function CourseDetailPage() {
     );
   }
 
+  if (!course) {
+    return (
+      <ProtectedRoute allowedRoles={['learner']}>
+        <DashboardLayout>
+          <div className="text-center py-12">
+            <p className="text-gray-600">Course not found</p>
+          </div>
+        </DashboardLayout>
+      </ProtectedRoute>
+    );
+  }
+
   return (
     <ProtectedRoute allowedRoles={['learner']}>
       <DashboardLayout>
@@ -102,7 +95,6 @@ export default function CourseDetailPage() {
 
             <p className="text-gray-700 mt-6">{course.description}</p>
 
-            {/* Action Button */}
             <div className="mt-6">
               {enrollment ? (
                 <Button
@@ -122,7 +114,6 @@ export default function CourseDetailPage() {
             </div>
           </div>
 
-          {/* Checkout Form */}
           {showCheckout && clientSecret && (
             <div className="bg-white p-8 rounded-lg border border-green-200">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Complete Your Enrollment</h2>
@@ -137,7 +128,7 @@ export default function CourseDetailPage() {
             </div>
           )}
 
-          {/* Tabs Navigation */}
+          {/* Tabs */}
           <div className="bg-white rounded-lg border border-green-200 overflow-hidden">
             <div className="flex border-b border-gray-200">
               {[
@@ -159,9 +150,7 @@ export default function CourseDetailPage() {
               ))}
             </div>
 
-            {/* Tab Content */}
             <div className="p-8">
-              {/* Overview Tab */}
               {activeTab === 'overview' && (
                 <div className="space-y-6">
                   <div>
@@ -207,14 +196,12 @@ export default function CourseDetailPage() {
                 </div>
               )}
 
-              {/* Reviews Tab */}
               {activeTab === 'reviews' && (
                 <Reviews courseId={courseId} isEnrolled={!!enrollment} />
               )}
 
-              {/* Discussion Tab */}
               {activeTab === 'discussion' && (
-                <DiscussionForum courseId={courseId} isEnrolled={!!enrollment}/>
+                <DiscussionForum courseId={courseId} isEnrolled={!!enrollment} />
               )}
             </div>
           </div>

@@ -120,6 +120,12 @@ export const courseService = {
     return response.data;
   },
 
+  getMyEnrollments: async () => {
+  const response = await api.get('/courses/my-enrollments');
+  return response.data;
+},
+
+
 uploadThumbnail: async (file: File, onProgress?: (progress: number) => void) => {
   const formData = new FormData();
   formData.append('thumbnail', file);
